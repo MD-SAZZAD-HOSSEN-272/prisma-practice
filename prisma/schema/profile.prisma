@@ -1,0 +1,11 @@
+model Profile {
+    id String @id @default(uuid())
+    userId String @unique
+    user User @relation(fields: [userId], references: [id])
+    bio String?
+    profilePhoto String ?
+    createAt DateTime @default(now())
+    updateAt DateTime @updatedAt
+
+    @@map("Profiles")
+}
