@@ -6,6 +6,22 @@ const jwtTokenCreate = (userData : JwtPayload, secrete : string, expireIn : Sign
     return token
 }
 
+const verifyToken = (t : string, secret : string) => {
+    try {
+        const token = jwt.verify(t, secret)
+    return {
+        success : true,
+        data : token
+    }
+    } catch (error : any) {
+        return {
+            success : false,
+            error : error.maassage
+        }
+    }
+}
+
 export const jwtToken = {
-    jwtTokenCreate
+    jwtTokenCreate,
+    verifyToken
 }

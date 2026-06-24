@@ -47,6 +47,24 @@ const createUserIntoDB = async(payload : registerUser) => {
     return user
 }
 
+const getMeFromDB = async (userId : string) => {
+    console.log(userId)
+    const user = await prisma.user.findUnique({
+        where : {
+            id : userId
+        },
+        omit : {
+            password : true
+        },
+        include : {
+            profile : true
+        }
+    })  
+
+    return user
+}
+
 export const userService = {
-    createUserIntoDB
+    createUserIntoDB,
+    getMeFromDB
 }

@@ -3,19 +3,14 @@ import { userService } from "./user.service";
 import  httpStatus  from "http-status";
 import { asyncFunction } from "../../utils/asyncFunction";
 import { sendResponse } from "../../utils/sendResponse";
+import { jwtToken } from "../../utils/jwtCreateToken";
+import { config } from "../../config";
+import { data } from "autoprefixer";
 
 const createUser = asyncFunction(async(req: Request, res : Response, next : NextFunction) => {
     const payload = req.body;
         const result = await userService.createUserIntoDB(payload)
 
-        // res.status(httpStatus.CREATED).json({
-        //      success: true,
-        //     statusCode: httpStatus.CREATED,
-        //     message: "User registered successfully",
-        //     data: {
-        //         result
-        //     }
-        // })
 
         sendResponse(res, {
             success: true,
@@ -25,31 +20,22 @@ const createUser = asyncFunction(async(req: Request, res : Response, next : Next
         })
 })
 
-// const createUser = (async(req : Request, res : Response) => {
-//     try {
-//         const payload = req.body;
-//         const result = await userService.createUserIntoDB(payload)
+const getMe = asyncFunction(async(req: Request, res : Response, next : NextFunction) => {
+    
+    const user = req.user?.id
 
-//         res.status(httpStatus.CREATED).json({
-//              success: true,
-//             statusCode: httpStatus.CREATED,
-//             message: "User registered successfully",
-//             data: {
-//                 result
-//             }
-//         })
-//     } catch (error) {
-//         console.log(error, 'user not create')
-//         res.status(httpStatus.INTERNAL_SERVER_ERROR).json({
-//             success: false,
-//             statusCode: httpStatus.INTERNAL_SERVER_ERROR,
-//             message: "Failed to register user",
-//             error: (error as Error).message
-//         })
-//     }
-// })
+    const result = await userService.getMeFromDB(user as string)
+
+    sendResponse(res, {
+        success : true,
+        message : 'login user seccessfully',
+        statusCode : httpStatus.OK,
+        data : result
+    })
+})
 
 
 export const userController = {
-    createUser
+    createUser,
+    getMe
 }
