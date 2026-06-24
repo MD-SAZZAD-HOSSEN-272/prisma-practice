@@ -2,18 +2,26 @@ import { NextFunction, Request, RequestHandler, response, Response } from "expre
 import { userService } from "./user.service";
 import  httpStatus  from "http-status";
 import { asyncFunction } from "../../utils/asyncFunction";
+import { sendResponse } from "../../utils/sendResponse";
 
 const createUser = asyncFunction(async(req: Request, res : Response, next : NextFunction) => {
     const payload = req.body;
         const result = await userService.createUserIntoDB(payload)
 
-        res.status(httpStatus.CREATED).json({
-             success: true,
+        // res.status(httpStatus.CREATED).json({
+        //      success: true,
+        //     statusCode: httpStatus.CREATED,
+        //     message: "User registered successfully",
+        //     data: {
+        //         result
+        //     }
+        // })
+
+        sendResponse(res, {
+            success: true,
             statusCode: httpStatus.CREATED,
-            message: "User registered successfully",
-            data: {
-                result
-            }
+            message : 'User Registered successfully',
+            data : result
         })
 })
 
