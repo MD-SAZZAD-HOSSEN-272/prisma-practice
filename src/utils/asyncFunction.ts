@@ -4,7 +4,7 @@ import  httpStatus  from "http-status"
 export const asyncFunction = (fnc : RequestHandler) => {
     return async (req : Request, res : Response, next: NextFunction) => {
         try {
-            fnc(req, res, next)
+            await fnc(req, res, next)
         } catch (error) {
                 console.log(error, 'user not create')
                 res.status(httpStatus.INTERNAL_SERVER_ERROR).json({

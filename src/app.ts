@@ -3,6 +3,7 @@ import cors from "cors"
 import { config } from './config';
 import cookieParser from "cookie-parser"
 import { userRoute } from './modules/user/user.route';
+import { loginRoute } from './modules/login/login.route';
 
 const app : Application = express();
 
@@ -21,5 +22,11 @@ app.get('/', (req, res) => {
 })
 
 app.use('/api/users', userRoute)
+app.use('/api/auth', loginRoute)
+
+
+
+
+
 
 export default app;
